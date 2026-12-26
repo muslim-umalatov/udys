@@ -1,0 +1,385 @@
+/* ============================================================
+   LANDING PAGE
+   ============================================================ */
+
+/* ---- Контейнер ---- */
+.lnd-container {
+  max-width: 120rem;
+  margin: 0 auto;
+  padding: 0 8rem;
+}
+
+/* ---- Бренд (логотип + название) ---- */
+.lnd-brand {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.lnd-brand-logo {
+  height: 4.8rem;
+  width: auto;
+}
+
+.lnd-brand-name {
+  font-size: var(--font-size-logo);
+  font-weight: 500;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.lnd-brand--light .lnd-brand-name {
+  color: #ffffff;
+}
+
+/* ---- Кнопки ---- */
+.lnd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 2rem;
+  border-radius: 0.8rem;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.lnd-btn-primary {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.lnd-btn-primary:hover {
+  background: var(--color-primary-dark);
+  color: #ffffff;
+}
+
+.lnd-btn-outline {
+  background-color: var(--color-primary-light-80);
+  color: var(--color-heading);
+}
+
+.lnd-btn.lnd-btn-outline {
+  font-weight: 400;
+}
+
+.lnd-btn-outline:hover {
+  background-color: var(--color-primary-light-60);
+  color: var(--color-heading);
+}
+
+/* ============================================================
+   NAVİGASYON
+   ============================================================ */
+.lnd-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #ffffff;
+  border-bottom: 1px solid #E8E8E8;
+}
+
+.lnd-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 6.4rem;
+}
+
+.lnd-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 3.2rem;
+}
+
+.lnd-nav-link {
+  font-size: 1.5rem;
+  color: var(--color-heading);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.lnd-nav-link:hover { color: var(--color-primary); }
+
+.lnd-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.lnd-hero {
+  background-color: var(--color-tertiary-80);
+  background-image: url('../images/hero-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  padding: 7.2rem 0 8rem;
+}
+
+.lnd-hero-inner {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 6.4rem;
+  align-items: center;
+}
+
+.lnd-hero-title {
+  font-size: var(--font-size-h1);
+  font-weight: 700;
+  line-height: var(--line-height-h1-bold);
+  color: var(--color-heading-1);
+  margin-bottom: 2rem;
+}
+
+.lnd-hero-desc {
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  line-height: 1.7;
+  margin-bottom: 3.2rem;
+  max-width: 46rem;
+}
+
+.lnd-hero-btns {
+  display: flex;
+  gap: 1.2rem;
+  margin-bottom: 4.4rem;
+  flex-wrap: wrap;
+}
+
+.lnd-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.lnd-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  font-size: 1.5rem;
+  color: var(--color-heading);
+}
+
+.lnd-feature-icon {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  color: var(--color-heading);
+}
+
+.lnd-hero-img-wrap {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.lnd-hero-img {
+  width: 100%;
+  max-width: 50rem;
+  border-radius: 2rem;
+  object-fit: cover;
+  box-shadow: 0 2rem 5rem rgba(0,0,0,0.12);
+}
+
+.lnd-hero-img-wrap.lnd-hero-img-placeholder {
+  width: 100%;
+  max-width: 50rem;
+  aspect-ratio: 4 / 3;
+  background: var(--color-primary-light-60);
+  border-radius: 2rem;
+}
+
+/* ============================================================
+   NASIL ÇALIŞIYOR
+   ============================================================ */
+.lnd-how {
+  padding: 9.6rem 0;
+  background: #ffffff;
+}
+
+.lnd-section-tag {
+  font-size: var(--font-size-h6);
+  color: var(--color-secondary);
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+}
+
+.lnd-section-title {
+  font-size: var(--font-size-h1);
+  font-weight: 700;
+  color: var(--color-heading-1);
+  margin-bottom: 7.2rem;
+  line-height: 1.25;
+}
+
+/* Adım */
+.lnd-step {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12.8rem;
+  align-items: center;
+  margin-bottom: 9.6rem;
+}
+
+.lnd-step:last-child { margin-bottom: 0; }
+
+.lnd-step--reverse .lnd-step-text     { order: 2; }
+.lnd-step--reverse .lnd-step-img-wrap { order: 1; }
+
+.lnd-step-num {
+  display: block;
+  font-size: var(--font-size-h1);
+  font-weight: 700;
+  line-height: var(--line-height-h1-bold);
+  color: var(--color-primary);
+  margin-bottom: 1.2rem;
+}
+
+.lnd-step-title {
+  font-size: var(--font-size-h2);
+  font-weight: 700;
+  color: var(--color-heading-2);
+}
+
+.lnd-step-desc {
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  line-height: var(--line-height-default);
+}
+
+.lnd-step-img-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.lnd-step-img {
+  width: 100%;
+  max-width: 52rem;
+  border-radius: 1.6rem;
+  object-fit: cover;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.lnd-footer {
+  background: var(--color-secondary-70);
+  color: #ffffff;
+}
+
+.lnd-footer-inner {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1.2fr;
+  gap: 5.6rem;
+  padding-top: 6.4rem;
+  padding-bottom: 4.8rem;
+}
+
+.lnd-footer-brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.lnd-footer-col-title {
+  font-size: var(--font-size-h5);
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 2.4rem;
+}
+
+.lnd-footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.lnd-footer-link {
+  font-size: var(--font-size-base);
+  color: #dddddd;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.lnd-footer-link:hover { color: #ffffff; }
+
+.lnd-footer-contact {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.lnd-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  font-size: var(--font-size-base);
+  color: #dddddd;
+  line-height: var(--line-height-default);
+}
+
+.lnd-contact-icon {
+  width: 1.8rem;
+  height: 1.8rem;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--color-primary);
+}
+
+.lnd-footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding: 2.4rem 0;
+}
+
+.lnd-copyright {
+  font-size: 1.3rem;
+  color: rgba(255,255,255,0.45);
+  text-align: center;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  .lnd-container { padding: 0 3.2rem; }
+  .lnd-nav-links  { display: none; }
+
+  .lnd-hero { padding: 5.6rem 0; }
+  .lnd-hero-inner { grid-template-columns: 1fr; gap: 4rem; }
+  .lnd-hero-title { font-size: 3.6rem; }
+  .lnd-hero-img-wrap { justify-content: center; }
+
+  .lnd-how { padding: 6.4rem 0; }
+  .lnd-section-title { font-size: 3.2rem; margin-bottom: 4.8rem; }
+
+  .lnd-step { grid-template-columns: 1fr; gap: 3.6rem; margin-bottom: 6.4rem; }
+  .lnd-step--reverse .lnd-step-text     { order: 1; }
+  .lnd-step--reverse .lnd-step-img-wrap { order: 2; }
+  .lnd-step-num   { font-size: 5.6rem; }
+
+  .lnd-footer-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    padding-top: 4.8rem;
+  }
+  .lnd-footer-brand { grid-column: 1 / -1; }
+}
+
+@media (max-width: 600px) {
+  .lnd-container  { padding: 0 2rem; }
+  .lnd-brand-name { display: none; }
+  .lnd-hero-title { font-size: 2.8rem; }
+  .lnd-hero-btns  { flex-direction: column; }
+  .lnd-section-title { font-size: 2.4rem; }
+  .lnd-footer-inner  { grid-template-columns: 1fr; }
+}

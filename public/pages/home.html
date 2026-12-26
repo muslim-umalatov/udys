@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ana Sayfa — ÜDYS</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+
+  <!-- Favicons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/favicons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../images/favicons/favicon-16x16.png">
+  <link rel="manifest" href="../site.webmanifest">
+</head>
+
+<body>
+  <div class="app-layout">
+    <nav class="topbar" id="topbar"></nav>
+
+    <div class="app-body" style="display:contents">
+      <aside class="sidebar" id="sidebar"></aside>
+
+      <main class="main-content">
+        <div class="home-columns">
+
+          <!-- Derslerim -->
+          <section>
+            <h2 class="section-title">Derslerim</h2>
+            <div class="classes-outer-card">
+              <div class="classes-actions-bar">
+                <button class="action-btn" id="btn-join-class">+ Sınıfa katıl</button>
+                <button class="action-btn" id="btn-create-class" style="display:none">✎ Sınıf oluştur</button>
+              </div>
+              <div class="classes-list-body" id="classes-list">
+                <div class="classes-empty">Yükleniyor…</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Ödevlerim -->
+          <section>
+            <h2 class="section-title">Ödevlerim</h2>
+            <div class="homework-card" id="hw-mine-container">
+              <p class="hw-mine-empty">Yükleniyor…</p>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Sınıf oluşturma modali -->
+  <div class="modal-overlay" id="create-modal">
+    <div class="modal create-modal-dialog">
+      <div class="modal-header">
+        <span class="modal-title">Sınıf oluşturma</span>
+        <button class="modal-close" id="create-modal-close-btn">×</button>
+      </div>
+
+      <div class="create-body">
+        <!-- Sol: Form -->
+        <div class="create-form">
+
+          <!-- Ders Bilgileri -->
+          <div class="create-section">
+            <h3 class="create-section-title">Ders Bilgileri*</h3>
+            <div class="create-grid-2">
+              <div class="create-field">
+                <label class="create-label">FAKÜLTE</label>
+                <div class="select-wrapper">
+                  <select id="cc-faculty" class="create-select">
+                    <option value="">Fakülte seçiniz</option>
+                  </select>
+                </div>
+              </div>
+              <div class="create-field">
+                <label class="create-label">BÖLÜM</label>
+                <div class="select-wrapper">
+                  <select id="cc-department" class="create-select" disabled>
+                    <option value="">Bölüm seçiniz</option>
+                  </select>
+                </div>
+              </div>
+              <div class="create-field">
+                <label class="create-label">SINIF</label>
+                <div class="select-wrapper">
+                  <select id="cc-grade" class="create-select" disabled>
+                    <option value="">Sınıf seçiniz</option>
+                  </select>
+                </div>
+              </div>
+              <div class="create-field">
+                <label class="create-label">DERS</label>
+                <div class="select-wrapper">
+                  <select id="cc-course" class="create-select" disabled>
+                    <option value="">Ders seçiniz</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ders Planı -->
+          <div class="create-section">
+            <h3 class="create-section-title">Ders Planı</h3>
+            <p class="create-desc">Haftalık ders programını oluşturmak için "Ders Ekle" butonuna basınız. Butona bastığınızda haftalık programına bir ders ekleniyor. Bu plan öğrencilerin dersi daha kolay takip edebilmesi sağlıyor.</p>
+            <div class="create-row">
+              <div class="create-inline-field">
+                <label class="create-label">GÜN</label>
+                <div class="select-wrapper">
+                  <select id="cc-day" class="create-select create-select-sm">
+                    <option value="">Gün seçiniz</option>
+                    <option>Pazartesi</option>
+                    <option>Salı</option>
+                    <option>Çarşamba</option>
+                    <option>Perşembe</option>
+                    <option>Cuma</option>
+                  </select>
+                </div>
+              </div>
+              <div class="create-inline-field">
+                <label class="create-label">SAAT</label>
+                <input id="cc-time" type="text" placeholder="Saat yazınız" class="create-input create-input-sm">
+              </div>
+              <div class="create-inline-field">
+                <label class="create-label">DERSLİK</label>
+                <input id="cc-room" type="text" placeholder="Derslik yazınız" class="create-input create-input-sm">
+              </div>
+            </div>
+            <div class="create-btn-row">
+              <button class="create-action-btn create-action-btn--danger" id="cc-sched-del">Ders Sil</button>
+              <button class="create-action-btn create-action-btn--success" id="cc-sched-add">Ders Ekle</button>
+            </div>
+          </div>
+
+          <!-- Sınav Programı -->
+          <div class="create-section">
+            <h3 class="create-section-title">Sınav Programı</h3>
+            <p class="create-desc">Vize, final ve diğer sınav tarihlerini ekleyiniz. Her sınav türü için tarih, saat ve derslik bilgilerini giriniz.</p>
+            <div class="create-row">
+              <div class="create-inline-field">
+                <label class="create-label">DEĞERLENDİRME TÜRÜ</label>
+                <div class="select-wrapper">
+                  <select id="cc-exam-type" class="create-select create-select-sm">
+                    <option value="">Sınav türü seçiniz</option>
+                  </select>
+                </div>
+              </div>
+              <div class="create-inline-field">
+                <label class="create-label">TARİH</label>
+                <input id="cc-exam-date" type="date" class="create-input create-input-sm">
+              </div>
+              <div class="create-inline-field">
+                <label class="create-label">SAAT</label>
+                <input id="cc-exam-time" type="text" placeholder="Saat yazınız" class="create-input create-input-sm">
+              </div>
+              <div class="create-inline-field">
+                <label class="create-label">DERSLİK</label>
+                <input id="cc-exam-room" type="text" placeholder="Derslik yazınız" class="create-input create-input-sm">
+              </div>
+            </div>
+            <div class="create-btn-row">
+              <button class="create-action-btn create-action-btn--danger" id="cc-exam-del">Sınav Sil</button>
+              <button class="create-action-btn create-action-btn--success" id="cc-exam-add">Sınav Ekle</button>
+            </div>
+          </div>
+
+          <!-- Değerlendirme -->
+          <div class="create-section">
+            <h3 class="create-section-title">Değerlendirme</h3>
+            <p class="create-desc">Derse ait sınavların, ödevlerin, projelerin ve diğer dönem içi faaliyetlerin nota verdiği yüzdelik etkisini görüntüleyen alan. Yüzdelik toplamların %100'ü aşmayacak şekilde belirleyiniz.</p>
+            <div class="create-row">
+              <div class="create-inline-field">
+                <label class="create-label">DEĞERLENDİRME TÜRÜ</label>
+                <div class="select-wrapper">
+                  <select id="cc-eval-type" class="create-select create-select-sm">
+                    <option value="">Değerlendirme türü seçiniz</option>
+                  </select>
+                </div>
+              </div>
+              <div class="create-inline-field">
+                <label class="create-label">YÜZDE ETKİSİ</label>
+                <input id="cc-eval-pct" type="number" placeholder="Yüzde yazınız" class="create-input create-input-sm" min="1" max="100">
+              </div>
+            </div>
+            <div class="create-btn-row">
+              <button class="create-action-btn create-action-btn--danger" id="cc-eval-del">Değerlendirme Sil</button>
+              <button class="create-action-btn create-action-btn--success" id="cc-eval-add">Değerlendirme Ekle</button>
+            </div>
+          </div>
+
+          <!-- Sınıf Kodu -->
+          <div class="create-section">
+            <h3 class="create-section-title">Sınıf Kodu*</h3>
+            <p class="create-desc">Öğrencilerin sınıfa katılabilmesi için aşağıdaki şifre girmeleri gerekmektedir.</p>
+            <label class="create-label">SINIF KODU</label>
+            <input id="cc-join-code" type="text" placeholder="Sınıf kodu yazınız" maxlength="8" class="create-input create-code-input">
+            <p class="create-hint">*Sınıf kodu 8 karakter içermeli</p>
+          </div>
+
+          <p class="modal-error" id="create-modal-error"></p>
+          <button class="btn btn-primary btn-full" id="cc-submit">Sınıf Oluştur</button>
+        </div>
+
+        <!-- Sağ: Önizleme tabloları -->
+        <div class="create-preview">
+          <div class="preview-card">
+            <div class="preview-card-title">HAFTALIK PROGRAM</div>
+            <div id="cc-schedule-preview"><div class="preview-empty">Ders eklenmedi</div></div>
+          </div>
+          <div class="preview-card">
+            <div class="preview-card-title">SINAV PROGRAMI</div>
+            <div id="cc-exam-preview"><div class="preview-empty">Sınav eklenmedi</div></div>
+          </div>
+          <div class="preview-card">
+            <div class="preview-card-title">DEĞERLENDİRME</div>
+            <div id="cc-eval-preview"><div class="preview-empty">Değerlendirme eklenmedi</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sınıfa katılma modali -->
+  <div class="modal-overlay" id="join-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">Sınıfa katılma</span>
+        <button class="modal-close" id="modal-close-btn">×</button>
+      </div>
+      <div class="form-group">
+        <label for="join-code-input">Sınıf Kodu</label>
+        <input type="text" id="join-code-input" placeholder="Sınıf kodu" maxlength="8">
+        <p class="modal-hint">*Sınıf kodunu hocadan alınız</p>
+      </div>
+      <p class="modal-error" id="modal-error"></p>
+      <button class="btn btn-primary btn-full" id="btn-katil">Katıl</button>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/catalog.js"></script>
+  <script src="../js/home.js"></script>
+  <script src="../js/create-class.js"></script>
+</body>
+
+</html>

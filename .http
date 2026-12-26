@@ -1,0 +1,136 @@
+### SCENARIO 1 ###
+### 1. Регистрация учителя 
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "teacher@test.com",
+  "password": "password123",
+  "first_name": "Ahmet",
+  "last_name": "Yılmaz",
+  "role": "teacher"
+}
+
+### 2. Создание класса (нужна сессия учителя)
+POST http://localhost:3000/api/classes
+Content-Type: application/json
+
+{
+  "subject_name": "Matematik",
+  "course_code": "MAT101",
+  "faculty": "Mühendislik",
+  "department": "Bilgisayar",
+  "grade": 1,
+  "join_code": "MAT10101",
+  "schedule": [{ "day": "Pazartesi", "time": "09:00", "room": "A101" }],
+  "exams": [{ "exam_type": "vize", "date": "2026-04-10", "time": "10:00", "room": "B201" }],
+  "evaluations": [{ "eval_type": "Vize", "percentage": 40 }, { "eval_type": "Final", "percentage": 60 }]
+}
+
+### 3. Кто я?
+GET http://localhost:3000/api/auth/me
+
+### 4. Выход учителя
+POST http://localhost:3000/api/auth/logout
+
+### 5. Регистрация студента 
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "student@test.com",
+  "password": "password123",
+  "first_name": "Ayşe",
+  "last_name": "Kaya",
+  "role": "student"
+}
+
+### 6. Вступление в класс (сессия студента)
+POST http://localhost:3000/api/classes/join
+Content-Type: application/json
+
+{ "join_code": "MAT10101" }
+
+### 7. Список классов студента
+GET http://localhost:3000/api/classes
+
+### ─── Повторный запуск: если пользователи уже зарегистрированы ───
+
+### Войти как учитель
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{ "email": "teacher@test.com", "password": "password123" }
+
+### Войти как студент
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{ "email": "student@test.com", "password": "password123" }
+
+### SCENARIO 2 ###
+### Создать объявление (сессия учителя, classId = id класса)
+POST http://localhost:3000/api/classes/3/announcements
+Content-Type: application/json
+
+{
+  "title": "Hafta sonu ders iptal",
+  "body_html": "<p>Bu hafta <strong>Pazartesi</strong> dersi <em>iptal</em> edilmiştir.</p>"
+}
+
+### Создать объявление с кодом (проверка безопасности) 
+POST http://localhost:3000/api/classes/3/announcements
+Content-Type: application/json
+
+{
+  "title": "Hafta sonu ders iptal",
+  "body_html": "<script>alert(1)</script>"
+}
+
+### Список объявлений (владелец или участник)
+GET http://localhost:3000/api/classes/3/announcements
+
+### Редактировать объявление (id объявления = 1)
+PUT http://localhost:3000/api/classes/3/announcements/4
+Content-Type: application/json
+
+{
+  "title": "Güncellendi: Hafta sonu ders iptal",
+  "body_html": "<p>Ders <u>kesinlikle</u> iptal edilmiştir.</p>"
+}
+
+### Удалить объявление
+DELETE http://localhost:3000/api/classes/3/announcements/4
+
+
+### 5. Регистрация студента (сессия → студент)
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "muslim@test.com",
+  "password": "password",
+  "first_name": "Muslim",
+  "last_name": "Umalatov",
+  "role": "student"
+}
+
+### Создать задание
+POST http://localhost:3000/api/classes/3/assignments
+Content-Type: application/x-www-form-urlencoded
+
+title=Test%20%C3%96dev&body_html=%3Cp%3EA%C3%A7%C4%B1klama%3C%2Fp%3E&due_date=2026-06-20T23:59:00Z
+
+### Список заданий
+GET http://localhost:3000/api/classes/3/assignments
+
+### Сдача (без файла)
+POST http://localhost:3000/api/assignments/1/submission
+Content-Type: application/x-www-form-urlencoded
+
+
+### Просмотр задания
+GET http://localhost:3000/api/assignments/1
+
+### Мои задания
+GET http://localhost:3000/api/assignments/mine

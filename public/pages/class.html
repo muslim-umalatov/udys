@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sınıf — ÜDYS</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+
+  <!-- Favicons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/favicons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../images/favicons/favicon-16x16.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <style>
+    .homework-card { background: var(--color-tertiary); }
+  </style>
+</head>
+
+<body>
+  <div class="app-layout">
+    <nav class="topbar" id="topbar"></nav>
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-content">
+      <div id="class-page">
+        <div class="classes-empty">Yükleniyor…</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Sınıf düzenleme modali -->
+  <div class="modal-overlay" id="edit-modal">
+    <div class="modal create-modal-dialog">
+      <div class="modal-header">
+        <span class="modal-title">Sınıf Düzenleme</span>
+        <button class="modal-close" id="edit-modal-close-btn">×</button>
+      </div>
+
+      <div class="create-body">
+        <!-- Sol: Form -->
+        <div class="create-form">
+
+          <!-- Ders Planı -->
+          <div class="create-section">
+            <h3 class="create-section-title">Ders Planı</h3>
+            <p class="create-desc">Haftalık ders programını düzenlemek için "Ders Ekle" butonuna basınız. Mevcut dersleri silmek için "Ders Sil" butonunu kullanınız.</p>
+            <div class="create-row">
+              <div class="create-inline-field">
+                <label class="create-label">GÜN</label>
+                <div class="select-wrapper">
+                  <select id="ec-day" class="create-select create-select-sm">
+                    <option value="">Gün seçiniz</option>
+                    <option>Pazartesi</option>
+                    <option>Salı</option>
+                    <option>Çarşamba</option>
+                    <option>Perşembe</option>
+                    <option>Cuma</option>
+                  </select>
+                </div>
+              </div>
+              <div class="create-inline-field">
+                <label class="create-label">SAAT</label>
+                <input id="ec-time" type="text" placeholder="Saat yazınız" class="create-input create-input-sm">
+              </div>
+              <div class="create-inline-field">
+                <label class="create-label">DERSLİK</label>
+                <input id="ec-room" type="text" placeholder="Derslik yazınız" class="create-input create-input-sm">
+              </div>
+            </div>
+            <div class="create-btn-row">
+              <button class="create-action-btn create-action-btn--danger" id="ec-sched-del">Ders Sil</button>
+              <button class="create-action-btn create-action-btn--success" id="ec-sched-add">Ders Ekle</button>
+            </div>
+          </div>
+
+          <!-- Sınav Programı -->
+          <div class="create-section">
+            <h3 class="create-section-title">Sınav Programı</h3>
+            <p class="create-desc">Vize, final ve diğer sınav tarihlerini düzenleyiniz. Her sınav türü için tarih, saat ve derslik bilgilerini giriniz.</p>
+            <div class="create-row">
+              <div class="create-inline-field">
+                <label class="create-label">DEĞERLENDİRME TÜRÜ</label>
+                <div class="select-wrapper">
+                  <select id="ec-exam-type" class="create-select create-select-sm">
+                    <option value="">Sınav türü seçiniz</option>
+                    <option>Vize</option>
+                    <option>Final</option>
+                    <option>Bütünleme</option>
+                  </select>
+                </div>
+              </div>
+              <div class="create-inline-field">
+                <label class="create-label">TARİH</label>
+                <input id="ec-exam-date" type="date" class="create-input create-input-sm">
+              </div>
+              <div class="create-inline-field">
+                <label class="create-label">SAAT</label>
+                <input id="ec-exam-time" type="text" placeholder="Saat yazınız" class="create-input create-input-sm">
+              </div>
+              <div class="create-inline-field">
+                <label class="create-label">DERSLİK</label>
+                <input id="ec-exam-room" type="text" placeholder="Derslik yazınız" class="create-input create-input-sm">
+              </div>
+            </div>
+            <div class="create-btn-row">
+              <button class="create-action-btn create-action-btn--danger" id="ec-exam-del">Sınav Sil</button>
+              <button class="create-action-btn create-action-btn--success" id="ec-exam-add">Sınav Ekle</button>
+            </div>
+          </div>
+
+          <!-- Değerlendirme -->
+          <div class="create-section">
+            <h3 class="create-section-title">Değerlendirme</h3>
+            <p class="create-desc">Yüzdelik toplamların %100'ü aşmayacak şekilde belirleyiniz.</p>
+            <div class="create-row">
+              <div class="create-inline-field">
+                <label class="create-label">DEĞERLENDİRME TÜRÜ</label>
+                <div class="select-wrapper">
+                  <select id="ec-eval-type" class="create-select create-select-sm">
+                    <option value="">Değerlendirme türü seçiniz</option>
+                  </select>
+                </div>
+              </div>
+              <div class="create-inline-field">
+                <label class="create-label">YÜZDE ETKİSİ</label>
+                <input id="ec-eval-pct" type="number" placeholder="Yüzde yazınız" class="create-input create-input-sm" min="1" max="100">
+              </div>
+            </div>
+            <div class="create-btn-row">
+              <button class="create-action-btn create-action-btn--danger" id="ec-eval-del">Değerlendirme Sil</button>
+              <button class="create-action-btn create-action-btn--success" id="ec-eval-add">Değerlendirme Ekle</button>
+            </div>
+          </div>
+
+          <p class="modal-error" id="edit-modal-error"></p>
+          <button class="btn btn-primary btn-full" id="ec-submit">Kaydet</button>
+        </div>
+
+        <!-- Sağ: Önizleme tabloları -->
+        <div class="create-preview">
+          <div class="preview-card">
+            <div class="preview-card-title">HAFTALIK PROGRAM</div>
+            <div id="ec-schedule-preview"><div class="preview-empty">Ders eklenmedi</div></div>
+          </div>
+          <div class="preview-card">
+            <div class="preview-card-title">SINAV PROGRAMI</div>
+            <div id="ec-exam-preview"><div class="preview-empty">Sınav eklenmedi</div></div>
+          </div>
+          <div class="preview-card">
+            <div class="preview-card-title">DEĞERLENDİRME</div>
+            <div id="ec-eval-preview"><div class="preview-empty">Değerlendirme eklenmedi</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sınıfa katılma modali -->
+  <div class="modal-overlay" id="join-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">Sınıfa katılma</span>
+        <button class="modal-close" id="modal-close-btn">×</button>
+      </div>
+      <div class="form-group">
+        <label for="join-code-input">Sınıf Kodu</label>
+        <input type="text" id="join-code-input" placeholder="Sınıf kodu" maxlength="8">
+        <p class="modal-hint">*Sınıf kodunu hocadan alınız</p>
+      </div>
+      <p class="modal-error" id="modal-error"></p>
+      <button class="btn btn-primary btn-full" id="btn-katil">Katıl</button>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/catalog.js"></script>
+  <script src="../js/announcements.js"></script>
+  <script src="../js/assignments.js"></script>
+  <script src="../js/edit-class.js"></script>
+  <script src="../js/class.js"></script>
+</body>
+
+</html>

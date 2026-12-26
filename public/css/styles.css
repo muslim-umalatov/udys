@@ -1,0 +1,94 @@
+/* ============================================================
+   LOGIN.HTML SECTION START
+   ============================================================ */
+
+.forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -0.8rem;
+  margin-bottom: 2rem;
+}
+
+.forgot-link {
+  font-size: 1.3rem;
+  color: var(--color-primary);
+}
+
+.btn-edevlet {
+  font-size: 1.2rem;
+  flex-direction: row;
+  gap: 0.8rem;
+  background-color: #f03e3e;
+  color: #ffffff;
+}
+
+.btn-edevlet:hover {
+  background-color: #d83838;
+}
+
+.btn-edevlet img {
+  width: 1.8rem;
+  height: 1.8rem;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   LOGIN.HTML SECTION END
+   ============================================================ */
+
+
+/* ============================================================
+   REGISTER.HTML SECTION START
+   ============================================================ */
+
+.register-card {
+  max-width: 38rem;
+}
+
+/* Step header */
+.step-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.8rem;
+}
+
+.step-name {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.step-count {
+  font-size: 1.3rem;
+  color: #888888;
+}
+
+/* Progress bar */
+.step-progress {
+  height: 0.4rem;
+  background: #E8E8E8;
+  border-radius: 0.2rem;
+  margin-bottom: 2.4rem;
+  overflow: hidden;
+}
+
+.step-progress-bar {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: 0.2rem;
+  transition: width 0.3s ease;
+}
+
+/* Step panels */
+.step-panel {
+  display: none;
+}
+
+.step-panel.active {
+  display: block;
+}
+
+/* ============================================================
+   REGISTER.HTML SECTION END
+   ============================================================ */

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kayıt Ol — ÜDYS</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/styles.css">
+
+  <!-- Favicons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/favicons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../images/favicons/favicon-16x16.png">
+  <link rel="manifest" href="../site.webmanifest">
+</head>
+
+<body>
+  <div class="auth-page">
+    <div class="auth-card register-card">
+      <div class="card-body">
+
+        <!-- Adım göstergesi -->
+        <div class="step-header">
+          <span class="step-name" id="step-name">Giriş Bilgileri</span>
+          <span class="step-count" id="step-count">Adım 1 / 3</span>
+        </div>
+        <div class="step-progress">
+          <div class="step-progress-bar" id="step-progress-bar" style="width: 33.33%"></div>
+        </div>
+
+        <!-- Adım 1: Giriş Bilgileri -->
+        <div id="step-1" class="step-panel active">
+          <div class="form-group">
+            <label for="email">E-posta</label>
+            <input type="email" id="email" placeholder="E-posta" autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="role">Rol</label>
+            <div class="select-wrapper">
+              <select id="role">
+                <option value="" disabled selected>Rol seçiniz</option>
+                <option value="student">Öğrenci</option>
+                <option value="teacher">Öğretmen</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="password">Şifre</label>
+            <input type="password" id="password" placeholder="Şifre (en az 8 karakter)" autocomplete="new-password">
+          </div>
+          <div class="form-group">
+            <label for="password-confirm">Şifre Tekrar</label>
+            <input type="password" id="password-confirm" placeholder="Şifreyi tekrar girin">
+          </div>
+        </div>
+
+        <!-- Adım 2: Kişisel Bilgiler -->
+        <div id="step-2" class="step-panel">
+          <div class="form-group">
+            <label for="first-name">İsim</label>
+            <input type="text" id="first-name" placeholder="İsim" autocomplete="given-name">
+          </div>
+          <div class="form-group">
+            <label for="last-name">Soyisim</label>
+            <input type="text" id="last-name" placeholder="Soyisim" autocomplete="family-name">
+          </div>
+          <div class="form-group">
+            <label for="birth-date">Doğum Tarihi</label>
+            <input type="date" id="birth-date" autocomplete="bday">
+          </div>
+          <div class="form-group">
+            <label for="phone">Telefon Numarası</label>
+            <input type="tel" id="phone" placeholder="Telefon numarası" autocomplete="tel">
+          </div>
+        </div>
+
+        <!-- Adım 3: Okul Bilgileri (yalnızca öğrenciler) -->
+        <div id="step-3" class="step-panel">
+          <div class="form-group">
+            <label for="school-number">Okul Numarası</label>
+            <input type="text" id="school-number" placeholder="Okul numarası">
+          </div>
+          <div class="form-group">
+            <label for="faculty">Fakülte</label>
+            <input type="text" id="faculty" placeholder="Fakülte adı">
+          </div>
+          <div class="form-group">
+            <label for="department">Bölüm</label>
+            <input type="text" id="department" placeholder="Bölüm adı">
+          </div>
+          <div class="form-group">
+            <label for="grade">Sınıf</label>
+            <div class="select-wrapper">
+              <select id="grade">
+                <option value="" disabled selected>Sınıf seçiniz</option>
+                <option value="1">1. Sınıf</option>
+                <option value="2">2. Sınıf</option>
+                <option value="3">3. Sınıf</option>
+                <option value="4">4. Sınıf</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hata mesajı -->
+        <div id="error-message" class="error-message"></div>
+
+        <!-- Butonlar -->
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="btn-back">Geri Dön</button>
+          <button type="button" class="btn btn-primary" id="btn-next">Devam Et</button>
+        </div>
+
+      </div>
+
+      <div class="card-footer">
+        Hesabınız var mı? <a href="/pages/login.html">Giriş yap</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/register.js"></script>
+</body>
+
+</html>

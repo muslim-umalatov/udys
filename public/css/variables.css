@@ -1,0 +1,42 @@
+:root {
+  /* Ana renkler */
+  --color-primary:          #0FCFC8;
+  --color-primary-dark:     #0EBAB4;
+  --color-primary-light-60: #9FECE9;
+  --color-primary-light-80: #CFF5F4;
+  --color-secondary:        #16A6A1;
+  --color-secondary-70:     #073230;
+  --color-tertiary:         #E7FAFA;
+  --color-tertiary-40:      #F1FCFC;
+  --color-tertiary-80:      #FAFEFE;
+
+  /* Durum renkleri */
+  --color-green:  #77DD77;
+  --color-yellow: #FAB005;
+  --color-red:    #ff6961;
+
+  /* Yazı renkleri */
+  --color-heading-1: #000000;
+  --color-heading-2: #000000;
+  --color-heading-3: #000000;
+  --color-heading-4: #000000;
+  --color-heading-5: #000000;
+  --color-heading-6: #000000;
+  --color-text:      #000000;
+
+  /* Tipografi — 1rem = 10px (html font-size: 62.5%) */
+  --font-family: 'Inter', sans-serif;
+
+  --font-size-small: 1rem;    /* 10px */
+  --font-size-base:  1.6rem;  /* 16px */
+  --font-size-h6:    1.8rem;  /* 18px */
+  --font-size-logo:  1.8rem;  /* 18px */
+  --font-size-h5:    2.4rem;  /* 24px */
+  --font-size-h4:    2.8rem;  /* 28px */
+  --font-size-h3:    3.2rem;  /* 32px */
+  --font-size-h2:    4rem;    /* 40px */
+  --font-size-h1:    4.8rem;  /* 48px */
+
+  --line-height-h1-bold: 1.25;
+  --line-height-default: 1.5;
+}
